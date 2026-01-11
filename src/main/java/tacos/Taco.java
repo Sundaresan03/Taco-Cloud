@@ -1,0 +1,20 @@
+package tacos;
+
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.Data;
+
+import java.util.Date;
+import java.util.List;
+@Data
+public class Taco {
+    private Long id;
+    private Date createdAt;
+    @NotNull
+    @Size(min = 5, message = "Name must be atleast 5 characters long")
+    private String name;
+    @NotNull
+    @Size(min=1,message = "you must choose atleast one ingredient")
+    private List<Ingredient> ingredients;
+
+}
